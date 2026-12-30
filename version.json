@@ -1,8 +1,11 @@
 {
-  "code": 8,
-  "name": "1.4.0",
+  "code": 9,
+  "name": "1.5.0",
   "url": "https://ammar5152009.github.io/derasati/derasati.apk",
-  "size": 89549962,
-  "sha256": "e2f4c9f585558904a919692c6448f108e94dca0b7c3b5e4488ce12315a6bbddb",
-  "notes": []
+  "size": 60482887,
+  "sha256": "19e05ae84c1ded41a2113c7fdd371a31e87f023655c68760398cf715097c90e3",
+  "notes": [
+    "التحديثات تصلك من داخل التطبيق",
+    "حماية أقوى للحسابات والدردشة"
+  ]
 }
