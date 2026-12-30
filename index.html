@@ -34,7 +34,6 @@ a{color:inherit}a:focus-visible,summary:focus-visible,.shots:focus-visible{outli
 .hero .lead{font-size:20px;color:var(--mist);margin-block:clamp(14px,3vw,34px) 26px;max-width:34ch}
 .hero .get{width:100%}
 .fine{font-size:15px;color:var(--mist);margin-top:14px}
-.count{margin-top:16px;font-size:18px}.count b{font-weight:600;color:var(--sun);font-size:22px}
 .qr{display:none}
 @media(min-width:860px){
  .hero{grid-template-columns:1fr 1fr;min-height:min(92svh,860px)}
@@ -90,7 +89,6 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 <h1>دِرَاسَتِي</h1>
 <p class="lead">كل جلسة تقرّبك من حلمك. ادرس 45 دقيقة، وتتقدّم سيارتك على خريطة الأردن حتى العقبة.</p>
 <a class="get" href="derasati.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>نزّل التطبيق</a>
-<p class="count" id="count" aria-live="polite" hidden>عدد مرات التنزيل: <b></b></p>
 <p class="fine">مجاني وبلا إعلانات. لهواتف أندرويد 7 فأحدث. حجم الملف نحو 90 ميغابايت.</p>
 <div class="qr"><img src="qr.svg" alt="رمز QR يفتح هذا الموقع" width="112" height="112"><span>أنت على كمبيوتر؟<br>وجّه كاميرا هاتفك إلى الرمز<br>لتفتح الموقع وتنزّل التطبيق.</span></div>
 </div>
@@ -147,23 +145,17 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 </div></footer>
 <script>
 {
-  // The total comes from the app's server. It holds a number only, nothing about the visitor.
-  const box = document.getElementById('count');
-  const call = name => fetch('https://qbssgjdkqwqpoogcgnpc.supabase.co/rest/v1/rpc/' + name, {
-    method: 'POST', keepalive: true, body: '{}',
-    headers: {apikey: 'sb_publishable_rBTWah_AJbol8qhckkyFxQ_Vp-rXdqP', 'Content-Type': 'application/json'}
-  }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(n => {
-    box.querySelector('b').textContent = Number(n).toLocaleString('en');
-    box.hidden = false;
-  }).catch(() => {});
-  call('site_downloads');
+  // Adds one to the owner's private download count. Nothing about the visitor is sent or kept.
   // Pressing again within 10 minutes on the same phone counts once.
   document.querySelectorAll('a.get').forEach(a => a.addEventListener('click', () => {
     try {
       if (Date.now() - localStorage.getItem('counted') < 6e5) return;
       localStorage.setItem('counted', Date.now());
     } catch {}
-    call('count_site_download');
+    fetch('https://qbssgjdkqwqpoogcgnpc.supabase.co/rest/v1/rpc/count_site_download', {
+      method: 'POST', keepalive: true, body: '{}',
+      headers: {apikey: 'sb_publishable_rBTWah_AJbol8qhckkyFxQ_Vp-rXdqP', 'Content-Type': 'application/json'}
+    }).catch(() => {});
   }));
 }
 </script>
