@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src https://qbssgjdkqwqpoogcgnpc.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دِرَاسَتِي: تطبيق يعينك على الدراسة</title>
 <meta name="description" content="تطبيق أندرويد مجاني للطلاب: ادرس 45 دقيقة، وتقدّم على خريطة الأردن حتى تصل إلى العقبة.">
@@ -143,20 +145,5 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 <span>أصوات في الإعلان من SoundBible وFreesound برخصة <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> بعد التعديل: <bdi dir="ltr">Mike Koenig (Engine Rev), SnapJunkie (Car Accelerating), Tom Haigh and Iwan Gabovitch (Tire Skid)</bdi>.</span>
 <span>خط المصحف ونصه في التطبيق من مجمع الملك فهد لطباعة المصحف الشريف.</span>
 </div></footer>
-<script>
-{
-  // Adds one to the owner's private download count. Nothing about the visitor is sent or kept.
-  // Pressing again within 10 minutes on the same phone counts once.
-  document.querySelectorAll('a.get').forEach(a => a.addEventListener('click', () => {
-    try {
-      if (Date.now() - localStorage.getItem('counted') < 6e5) return;
-      localStorage.setItem('counted', Date.now());
-    } catch {}
-    fetch('https://qbssgjdkqwqpoogcgnpc.supabase.co/rest/v1/rpc/count_site_download', {
-      method: 'POST', keepalive: true, body: '{}',
-      headers: {apikey: 'sb_publishable_rBTWah_AJbol8qhckkyFxQ_Vp-rXdqP', 'Content-Type': 'application/json'}
-    }).catch(() => {});
-  }));
-}
-</script>
+<script src="site.js"></script>
 </body></html>
