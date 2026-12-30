@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دِرَاسَتِي: تطبيق يعينك على الدراسة</title>
+<meta name="description" content="تطبيق أندرويد مجاني للطلاب: ادرس 45 دقيقة، وتقدّم على خريطة الأردن حتى تصل إلى العقبة.">
+<meta property="og:title" content="دِرَاسَتِي">
+<meta property="og:description" content="كل جلسة تقرّبك من حلمك. نزّل التطبيق مجانًا لأندرويد.">
+<meta property="og:image" content="https://ammar5152009.github.io/derasati/share.jpg">
+<meta property="og:url" content="https://ammar5152009.github.io/derasati/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#062225">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Alexandria;font-weight:700;src:url(Alexandria-Bold.woff2);font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(IBMPlexSansArabic-Regular.woff2);font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(IBMPlexSansArabic-SemiBold.woff2);font-display:swap}
+:root{--night:#062225;--panel:#0d3235;--mist:#b5cfca;--jeep:#ff7a50;--sun:#ffcf86;--ink:#10292b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.8 Plex,Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alexandria,Plex,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,9vw,96px);line-height:1.45}
+h2{font-size:clamp(29px,4.4vw,44px);line-height:1.45}
+h3{font-size:19px;font-weight:600;margin:0}
+p{margin:0;max-width:60ch}img,video{display:block;max-width:100%}
+a{color:inherit}a:focus-visible,summary:focus-visible,.shots:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.in{max-width:1160px;margin-inline:auto;padding-inline:22px}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--jeep);color:var(--night);font-weight:600;font-size:20px;line-height:1.4;text-decoration:none;padding:16px 30px;border-radius:12px}
+.get:hover{background:#ff9270}.get svg{width:24px;flex:none}
+
+.hero{display:grid}
+.hero>img{width:100%;height:min(54svh,100vw);object-fit:cover;object-position:50% 62%}
+.hero .txt{padding:14px 22px 60px}
+.hero .lead{font-size:20px;color:var(--mist);margin-block:clamp(14px,3vw,34px) 26px;max-width:34ch}
+.hero .get{width:100%}
+.fine{font-size:15px;color:var(--mist);margin-top:14px}
+.qr{display:none}
+@media(min-width:860px){
+ .hero{grid-template-columns:1fr 1fr;min-height:min(92svh,860px)}
+ .hero>img{order:2;height:100%}
+ .hero .txt{align-self:center;padding:48px;padding-inline-start:max(22px,calc(50vw - 558px))}
+ .hero .get{width:auto}
+ .qr{display:flex;gap:16px;align-items:center;margin-top:34px;color:var(--mist);font-size:15px;line-height:1.7}
+ .qr img{width:112px;border-radius:8px}
+}
+
+.trip{background:var(--sun);color:var(--ink)}
+.trip .in{display:grid;gap:36px;padding-block:72px}
+.trip ol{list-style:none;margin:34px 0 0;padding:0}
+.trip li{position:relative;padding-inline-start:42px;padding-bottom:28px}
+.trip li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:20px;height:20px;border:5px solid #c9431a;border-radius:50%;background:var(--sun);z-index:1}
+.trip li::after{content:"";position:absolute;inset-inline-start:8px;top:16px;bottom:-10px;width:4px;background:#c9431a}
+.trip li:last-child{padding-bottom:0}.trip li:last-child::after{display:none}.trip li:last-child::before{background:#c9431a}
+.phone{border-radius:30px;border:7px solid #02100f;background:#02100f;width:100%;height:auto}
+.trip .phone{max-width:300px;margin-inline:auto}
+@media(min-width:860px){.trip .in{grid-template-columns:1.2fr 1fr;align-items:center;padding-block:96px}.trip .phone{max-width:340px}}
+
+.see{padding-block:80px 72px}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:32px;padding:4px max(22px,calc(50vw - 558px)) 18px;scrollbar-color:var(--jeep) var(--panel)}
+.shots figure{margin:0;flex:0 0 min(66vw,250px);scroll-snap-align:center}
+.shots figcaption{margin-top:16px;color:var(--mist);font-size:16px;line-height:1.7}
+.shots b{display:block;color:#fff;font-size:19px;font-weight:600}
+
+.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;margin-top:28px;object-fit:contain}
+.film{padding-bottom:88px}
+
+.how{background:var(--jeep);color:var(--night)}
+.how .in{padding-block:76px}
+.how ol{margin:34px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:26px}
+.how li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:4px 10px}
+.how li::before{content:counter(s);font:700 44px/1 Alexandria,sans-serif;grid-row:span 2;padding-top:4px}
+.how .get{background:var(--night);color:#fff;margin-top:40px}.how .get:hover{background:var(--panel)}
+@media(min-width:860px){.how ol{grid-template-columns:1fr 1fr;gap:36px 56px}}
+
+.ask .in{padding-block:80px}
+details{border-bottom:1px solid #2d5c5b}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px}
+summary::marker{color:var(--jeep)}
+details p{padding:0 0 20px;color:var(--mist)}
+.ask h2{margin-bottom:18px}
+footer{background:#031617;color:var(--mist);font-size:15px}
+footer .in{padding-block:36px;display:grid;gap:10px}
+footer strong{color:#fff;font-weight:600;font-size:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero">
+<img src="hero.jpg" width="1200" height="1200" alt="سيارة برتقالية على طريق جبلي ينتهي بكتب وقبعة تخرّج عند شروق الشمس" fetchpriority="high">
+<div class="txt">
+<h1>دِرَاسَتِي</h1>
+<p class="lead">كل جلسة تقرّبك من حلمك. ادرس 45 دقيقة، وتتقدّم سيارتك على خريطة الأردن حتى العقبة.</p>
+<a class="get" href="https://github.com/AMMAR5152009/derasati/releases/latest/download/derasati.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>نزّل التطبيق</a>
+<p class="fine">مجاني وبلا إعلانات. لهواتف أندرويد 7 فأحدث. حجم الملف نحو 90 ميغابايت.</p>
+<div class="qr"><img src="qr.svg" alt="رمز QR يفتح هذا الموقع" width="112" height="112"><span>أنت على كمبيوتر؟<br>وجّه كاميرا هاتفك إلى الرمز<br>لتفتح الموقع وتنزّل التطبيق.</span></div>
+</div>
+</header>
+<main>
+<section class="trip"><div class="in"><div>
+<h2>ساعات دراستك طريق على الخريطة</h2>
+<ol>
+<li><h3>تختار من أين تبدأ</h3><p>57 مكانًا في محافظات الأردن كلها، من المدن إلى القرى.</p></li>
+<li><h3>تدرس 45 دقيقة</h3><p>يسألك التطبيق 3 أسئلة قصيرة لتبقى منتبهًا، ثم ترتاح 15 دقيقة.</p></li>
+<li><h3>تمرّ بالمحافظات الاثنتي عشرة</h3><p>كل دقيقة دراسة تحرّك سيارتك، والطريق كله بطول هدفك الأسبوعي.</p></li>
+<li><h3>تصل إلى العقبة</h3><p>حققت هدف الأسبوع، فتكسب يوم بريك.</p></li>
+</ol></div>
+<img class="phone" src="journey.webp" width="640" height="1387" loading="lazy" alt="صفحة الرحلة: طريق برتقالي يمر بمحافظات الأردن من الكرك إلى العقبة">
+</div></section>
+
+<section class="see"><div class="in"><h2>داخل التطبيق</h2></div>
+<div class="shots" tabindex="0" role="region" aria-label="صور من التطبيق">
+<figure><img class="phone" src="timer.webp" width="640" height="1387" loading="lazy" alt="مؤقت الجلسة وجبل من 45 طبقة"><figcaption><b>جبل يكبر معك</b>كل دقيقة دراسة ترفعه طبقة.</figcaption></figure>
+<figure><img class="phone" src="sessions.webp" width="640" height="1387" loading="lazy" alt="برنامج اليوم في قسم الحلم"><figcaption><b>الحلم</b>تكتب تخصصك ومعدّل قبوله، فيعطيك برنامجًا بدروس كل يوم.</figcaption></figure>
+<figure><img class="phone" src="exams.webp" width="640" height="1387" loading="lazy" alt="قائمة امتحانات التاريخ"><figcaption><b>امتحانات بعلامة</b>في التاريخ والدين والإنجليزي والعربي.</figcaption></figure>
+<figure><img class="phone" src="chat.webp" width="640" height="1387" loading="lazy" alt="محادثة مجموعة دراسة بأسماء تجريبية"><figcaption><b>الدردشة</b>محادثات خاصة ومجموعات للدراسة مع زملائك.</figcaption></figure>
+<figure><img class="phone" src="record.webp" width="640" height="1387" loading="lazy" alt="السجل الشهري وساعات كل مادة"><figcaption><b>السجل</b>ساعات كل يوم وكل مادة، ويتابعها ولي أمرك إذا ربطت حسابه.</figcaption></figure>
+<figure><img class="phone" src="permit.webp" width="640" height="1387" loading="lazy" alt="تصريح رحلة قبل بدء الجلسة"><figcaption><b>تصريح رحلة</b>قبل كل جلسة ترى من أين تنطلق وإلى أين تصل.</figcaption></figure>
+</div></section>
+
+<section class="film"><div class="in"><h2>شاهد الإعلان</h2>
+<video controls preload="none" playsinline poster="poster.jpg" src="advert.mp4" aria-label="إعلان دِرَاسَتِي، دقيقة واحدة"></video></div></section>
+
+<section class="how"><div class="in"><h2>كيف تثبّته</h2>
+<ol>
+<li><h3>اضغط «نزّل التطبيق»</h3><p>إذا سألك المتصفح عن الملف، اختر التنزيل على أي حال.</p></li>
+<li><h3>افتح الملف بعد التنزيل</h3><p>تجده في الإشعارات أو في مجلد التنزيلات، واسمه derasati.apk.</p></li>
+<li><h3>اسمح بالتثبيت من المتصفح</h3><p>يطلبها الهاتف مرة واحدة، لأن التطبيق ليس على متجر Google Play.</p></li>
+<li><h3>اضغط «تثبيت»</h3><p>ثم افتح التطبيق وادخل بحساب Google.</p></li>
+</ol>
+<a class="get" href="https://github.com/AMMAR5152009/derasati/releases/latest/download/derasati.apk">نزّل التطبيق</a>
+</div></section>
+
+<section class="ask"><div class="in"><h2>أسئلة قبل التنزيل</h2>
+<details><summary>هل يعمل على آيفون؟</summary><p>لا، التطبيق لهواتف أندرويد فقط الآن.</p></details>
+<details><summary>هل يحتاج إلى إنترنت؟</summary><p>يحتاجه عند الدخول أول مرة وفي الدردشة. الجلسات والرحلة والامتحانات تعمل دونه، ويُحفظ تقدّمك في حسابك عند الاتصال.</p></details>
+<details><summary>كيف أحدّثه؟</summary><p>نزّل النسخة الجديدة من هنا وثبّتها فوق القديمة. لا تحذف القديمة، فيبقى سجلك كما هو.</p></details>
+<details><summary>ماذا يعرف التطبيق عني؟</summary><p>اسمك وبريدك من حساب Google، وما تكتبه وتدرسه داخل التطبيق. لا يطلب موقعك ولا جهات اتصالك. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p></details>
+<details><summary>كم العمر المناسب؟</summary><p>13 سنة فأكثر. من هو أصغر يحتاج موافقة ولي أمره.</p></details>
+<details><summary>كيف أحذف حسابي؟</summary><p>من الإعدادات، ثم «حذف الحساب». تُحذف بياناتك من الهاتف والخادم. وإذا حذفت التطبيق من قبل، <a href="privacy.html#delete">اطلب الحذف بالبريد</a>.</p></details>
+</div></section>
+</main>
+<footer><div class="in">
+<strong>تطوير <bdi dir="ltr">AMMAR JAAFREH</bdi></strong>
+<span><a href="privacy.html">سياسة الخصوصية</a></span>
+<span>أصوات في الإعلان من SoundBible وFreesound برخصة <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> بعد التعديل: <bdi dir="ltr">Mike Koenig (Engine Rev), SnapJunkie (Car Accelerating), Tom Haigh and Iwan Gabovitch (Tire Skid)</bdi>.</span>
+<span>خط المصحف ونصه في التطبيق من مجمع الملك فهد لطباعة المصحف الشريف.</span>
+</div></footer>
+</body></html>
