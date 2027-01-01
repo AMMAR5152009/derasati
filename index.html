@@ -30,6 +30,12 @@ a{color:inherit}a:focus-visible,summary:focus-visible,.shots:focus-visible{outli
 .get{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--jeep);color:var(--night);font-weight:600;font-size:20px;line-height:1.4;text-decoration:none;padding:16px 30px;border-radius:12px}
 .get:hover{background:#ff9270}.get svg{width:24px;flex:none}
 
+.menu{position:fixed;top:14px;inset-inline-end:14px;z-index:5;border:0}
+.menu summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:12px;background:var(--night);font-size:17px}
+.menu summary::-webkit-details-marker{display:none}.menu svg{width:20px}
+.menu nav{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:230px;padding:8px;border-radius:14px;background:var(--panel);border:1px solid #2d5c5b}
+.menu a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none}.menu a:hover{background:var(--night)}
+.menu a:last-child{margin-top:8px;border-top:1px solid #2d5c5b;border-radius:0 0 8px 8px;color:var(--sun)}
 .hero{display:grid}
 .hero>img{width:100%;height:min(54svh,100vw);object-fit:cover;object-position:50% 62%}
 .hero .txt{padding:14px 22px 60px}
@@ -85,6 +91,8 @@ footer .in{padding-block:36px;display:grid;gap:10px}
 footer strong{color:#fff;font-weight:600;font-size:17px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
+<details class="menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>القائمة</summary>
+<nav aria-label="القائمة"><a href="#trip">الرحلة</a><a href="#see">داخل التطبيق</a><a href="#film">الإعلان</a><a href="#how">كيف تثبّته</a><a href="#ask">أسئلة قبل التنزيل</a><a href="privacy.html">سياسة الخصوصية</a><a href="admin.html" rel="nofollow">إعدادات المطور</a></nav></details>
 <header class="hero">
 <img src="hero.jpg" width="1200" height="1200" alt="سيارة برتقالية على طريق جبلي ينتهي بكتب وقبعة تخرّج عند شروق الشمس" fetchpriority="high">
 <div class="txt">
@@ -96,7 +104,7 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 </div>
 </header>
 <main>
-<section class="trip"><div class="in"><div>
+<section id="trip" class="trip"><div class="in"><div>
 <h2>ساعات دراستك طريق على الخريطة</h2>
 <ol>
 <li><h3>تختار من أين تبدأ</h3><p>57 مكانًا في محافظات الأردن كلها، من المدن إلى القرى.</p></li>
@@ -107,7 +115,7 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 <img class="phone" src="journey.webp" width="640" height="1387" loading="lazy" alt="صفحة الرحلة: طريق برتقالي يمر بمحافظات الأردن من الكرك إلى العقبة">
 </div></section>
 
-<section class="see"><div class="in"><h2>داخل التطبيق</h2></div>
+<section id="see" class="see"><div class="in"><h2>داخل التطبيق</h2></div>
 <div class="shots" tabindex="0" role="region" aria-label="صور من التطبيق">
 <figure><img class="phone" src="timer.webp" width="640" height="1387" loading="lazy" alt="مؤقت الجلسة وجبل من 45 طبقة"><figcaption><b>جبل يكبر معك</b>كل دقيقة دراسة ترفعه طبقة.</figcaption></figure>
 <figure><img class="phone" src="sessions.webp" width="640" height="1387" loading="lazy" alt="برنامج اليوم في قسم الحلم"><figcaption><b>الحلم</b>تكتب تخصصك ومعدّل قبوله، فيعطيك برنامجًا بدروس كل يوم.</figcaption></figure>
@@ -117,10 +125,10 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 <figure><img class="phone" src="permit.webp" width="640" height="1387" loading="lazy" alt="تصريح رحلة قبل بدء الجلسة"><figcaption><b>تصريح رحلة</b>قبل كل جلسة ترى من أين تنطلق وإلى أين تصل.</figcaption></figure>
 </div></section>
 
-<section class="film"><div class="in"><h2>شاهد الإعلان</h2>
+<section id="film" class="film"><div class="in"><h2>شاهد الإعلان</h2>
 <video controls preload="none" playsinline poster="poster.jpg" src="advert.mp4" aria-label="إعلان دِرَاسَتِي، دقيقة واحدة"></video></div></section>
 
-<section class="how"><div class="in"><h2>كيف تثبّته</h2>
+<section id="how" class="how"><div class="in"><h2>كيف تثبّته</h2>
 <ol>
 <li><h3>اضغط «نزّل التطبيق»</h3><p>إذا سألك المتصفح عن الملف، اختر التنزيل على أي حال.</p></li>
 <li><h3>افتح الملف بعد التنزيل</h3><p>تجده في الإشعارات أو في مجلد التنزيلات، واسمه derasati.apk.</p></li>
@@ -130,7 +138,7 @@ footer strong{color:#fff;font-weight:600;font-size:17px}
 <a class="get" href="derasati.apk" download>نزّل التطبيق</a>
 </div></section>
 
-<section class="ask"><div class="in"><h2>أسئلة قبل التنزيل</h2>
+<section id="ask" class="ask"><div class="in"><h2>أسئلة قبل التنزيل</h2>
 <details><summary>هل يعمل على آيفون؟</summary><p>لا، التطبيق لهواتف أندرويد فقط الآن.</p></details>
 <details><summary>هل يحتاج إلى إنترنت؟</summary><p>يحتاجه عند الدخول أول مرة وفي الدردشة. الجلسات والرحلة والامتحانات تعمل دونه، ويُحفظ تقدّمك في حسابك عند الاتصال.</p></details>
 <details><summary>كيف أحدّثه؟</summary><p>من النسخة 1.5.0 تصلك التحديثات من داخل التطبيق، وقد يطلب هاتفك موافقتك على التثبيت. إذا كانت عندك نسخة أقدم، نزّل الجديدة من هنا مرة واحدة وثبّتها فوقها. لا تحذف القديمة، فيبقى سجلك كما هو.</p></details>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://qbssgjdkqwqpoogcgnpc.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://qbssgjdkqwqpoogcgnpc.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#062225">
-<title>دِرَاسَتِي: صفحة الأدمن</title><link rel="icon" href="icon.png">
+<title>دِرَاسَتِي: إعدادات المطور</title><link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:Alexandria;font-weight:700;src:url(Alexandria-Bold.woff2)}
 @font-face{font-family:Plex;font-weight:400;src:url(IBMPlexSansArabic-Regular.woff2)}
@@ -18,18 +18,22 @@ label{display:block;margin-bottom:8px}
 input{width:100%;font:inherit;padding:13px 16px;border-radius:12px;border:1px solid #4d8480;background:#0d3235;color:#fff}
 button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#ff7a50;color:#062225;font:600 19px/1.4 Plex,sans-serif;cursor:pointer}
 button:disabled{opacity:.6}:focus-visible{outline:3px solid #ffcf86;outline-offset:3px}
+p{margin:0}.back{margin-top:26px}a{color:#b5cfca}
 #note{min-height:31px;margin:14px 0 0;color:#ffcf86}
 #total{display:block;font:700 84px/1.2 Alexandria,sans-serif;color:#ffcf86}
 dl{margin:22px 0 8px}dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #2d5c5b}dt{color:#b5cfca}dd{margin:0;font-weight:600}
 </style></head><body><main>
 <img src="icon.png" width="64" height="64" alt="">
-<h1>صفحة الأدمن</h1>
-<form><label for="password">كلمة السر</label>
+<h1>إعدادات المطور</h1>
+<section id="enter"><p>هذه الصفحة لصاحب التطبيق وحده.</p><button id="google" type="button">الدخول بحساب Google</button></section>
+<form hidden><label for="password">كلمة السر</label>
 <input id="password" type="password" autocomplete="current-password" maxlength="200" required>
 <button>دخول</button></form>
 <p id="note" role="status"></p>
 <section id="out" hidden>عدد مرات التنزيل<b id="total"></b>
 <dl><div><dt>اليوم</dt><dd id="today"></dd></div><div><dt>آخر 7 أيام</dt><dd id="week"></dd></div>
+<div><dt>النسخة على الموقع</dt><dd id="version"></dd></div>
 <div><dt>كلمات سر خاطئة في آخر 24 ساعة</dt><dd id="wrong"></dd></div></dl>
 <button id="out-button" type="button">خروج</button></section>
+<p class="back"><a href="./">العودة إلى الموقع</a></p>
 </main><script src="admin.js"></script></body></html>
