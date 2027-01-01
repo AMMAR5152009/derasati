@@ -20,7 +20,7 @@ h1,h2,h3{font-weight:700;text-wrap:balance}h2{font-size:clamp(30px,3.4vw,42px);l
 .menu nav a:last-child{margin-top:auto;border-top:1px solid #ffeede4d;padding-top:18px;font-size:24px;color:var(--glow)}
 
 .hero{position:relative;height:72svh;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:settle 1.6s cubic-bezier(.2,.7,.2,1)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:settle 1.6s cubic-bezier(.2,.7,.2,1)}
 @keyframes settle{from{transform:scale(1.09)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#22060e 2%,#22060ed9 24%,#22060e00 62%),linear-gradient(180deg,#22060ea6,#22060e00 18%)}
 .hero>div{position:relative;z-index:2;padding:0 var(--side) 40px;width:100%}
@@ -52,7 +52,7 @@ dl{display:flex;justify-content:space-between;gap:10px;padding:6px var(--side) 1
 .ask summary::-webkit-details-marker{display:none}.ask svg{width:24px;flex:none;transition:transform .2s}.ask [open] svg{transform:rotate(180deg)}.ask details p{padding-bottom:18px}
 footer.x{background:#140308;color:var(--rose);font-size:16px;padding-block:28px}footer div{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}footer strong{color:var(--sand)}footer p{margin-top:12px;font-size:15px}
 @media(min-width:800px){
- .hero>img{object-position:50% 20%}
+ .hero img{object-position:50% 20%}
  .cards{grid-template-columns:repeat(3,1fr)}.cards img{height:320px}
  .how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
  .qr{display:flex;gap:18px;align-items:center;margin-top:28px}.qr img{width:112px;border-radius:6px;background:#fff}.qr p{max-width:24em}

@@ -23,7 +23,7 @@ def get(a, text):
 
 def page(file, title, about, share, icon, body):
     links = [('./#apps', 'كل التطبيقات')] + [(a['page'], a['name']) for a in apps] + [
-        ('./#how', 'كيف تثبّت تطبيقًا'), ('privacy.html', 'سياسة الخصوصية')]
+        ('./#how', 'كيف تثبّت تطبيقًا'), ('privacy.html', 'سياسة خصوصية دِرَاسَتِي')]
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in links) + '<a href="admin.html" rel="nofollow">إعدادات المطور</a>'
     (here / file).write_text(f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -50,7 +50,8 @@ def page(file, title, about, share, icon, body):
 ''', 'utf-8')
 
 def hero(a, buttons):
-    return f'''<header class="hero"><img src="{a['art']}" alt="{a.get('art_alt', '')}" width="1200" height="1200" fetchpriority="high">
+    wide = f'<source media="(min-width:800px)" srcset="{a["art_wide"]}">' if a.get('art_wide') else ''
+    return f'''<header class="hero"><picture>{wide}<img src="{a['art']}" alt="{a.get('art_alt', '')}" fetchpriority="high"></picture>
 <div><h1>{a['name']}</h1><p>{a['line']}</p><div class="bs">{buttons}</div></div></header>'''
 
 def steps(title, after=''):
@@ -60,26 +61,28 @@ def steps(title, after=''):
 <li><h3>اسمح بالتثبيت</h3><p>يطلبها الهاتف مرة واحدة، لأن التطبيق ليس على متجر Google Play. اضغط «تثبيت»{'، ' + after if after else '.'}</p></li></ol>
 <div class="qr"><img src="qr.svg" alt="رمز QR يفتح المتجر" width="112" height="112"><p>أنت على كمبيوتر؟ وجّه كاميرا هاتفك إلى الرمز لتفتح المتجر وتنزّل التطبيق.</p></div></section>'''
 
-def foot(extra=()):
-    return f'<footer class="x"><div><strong>تطوير {owner}</strong><a href="privacy.html">سياسة الخصوصية</a></div>{"".join(f"<p>{e}</p>" for e in extra)}</footer>'
+def foot(extra=(), policy=True):
+    return f'<footer class="x"><div><strong>تطوير {owner}</strong>{PRIVACY if policy else ""}</div>{"".join(f"<p>{e}</p>" for e in extra)}</footer>'
 
+PRIVACY = '<a href="privacy.html">سياسة خصوصية دِرَاسَتِي</a>'
 first = apps[0]
-posters = ''.join(f'<li><a class="po" href="{a["page"]}"><img src="{a["art"]}" alt="" width="1200" height="1200"><span>{a["name"]}</span></a></li>' for a in apps)
+posters = ''.join(f'<li><a class="po" href="{a["page"]}"><img src="{a["art"]}" alt=""><span>{a["name"]}</span></a></li>' for a in apps)
 posters += ''.join(f'<li class="po soon c{i % 4 + 1}"><span>قريبًا</span></li>' for i in range(max(0, data['places'] - len(apps))))
-page('index.html', f'متجر {data["store"]}', f'تطبيقات أندرويد من {data["store"]}، تنزّلها مباشرة وتصلك تحديثاتها داخل كل تطبيق.', 'store-share.jpg', 'store.svg',
+page('index.html', f'متجر {data["store"]}', f'تطبيقات أندرويد من {data["store"]}، تنزّلها مباشرة ومجانًا.', 'store-share.jpg', 'store.svg',
      hero(first, get(first, 'نزّل') + f'<a class="btn b2" href="{first["page"]}">التفاصيل</a>')
      + f'<main><section id="apps"><h2>كل التطبيقات</h2><ul class="row" tabindex="0" aria-label="كل التطبيقات">{posters}</ul></section>{steps("كيف تثبّت أي تطبيق")}</main>' + foot())
 
 for a in apps:
+    kind = a.get('kind', 'التطبيق')
     facts = [('النسخة', a['v']), ('الحجم', f'{a["mb"]} م.ب'), ('أندرويد', a['android']), ('السعر', a['price'])]
-    b = hero(a, get(a, 'نزّل التطبيق')) + '<main><dl>' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + '</dl>'
+    b = hero(a, get(a, 'نزّل ' + kind)) + '<main><dl>' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + '</dl>'
     if a.get('shots'):
-        b += '<section id="see"><h2>من داخل التطبيق</h2><div class="row ph" tabindex="0" role="region" aria-label="صور من التطبيق">' + ''.join(f'<img src="{s}" alt="{t}" width="640" height="1387">' for s, t in a['shots']) + '</div></section>'
+        b += '<section id="see"><h2>من داخل ' + kind + '</h2><div class="row ph" tabindex="0" role="region" aria-label="صور من ' + kind + '">' + ''.join(f'<img src="{s}" alt="{t}" width="640" height="1387">' for s, t in a['shots']) + '</div></section>'
     if a.get('features'):
         b += '<section id="trip" class="x"><h2>ما الذي ستجده فيه</h2><div class="cards">' + ''.join(f'<article><img src="{s}" alt="" width="640" height="1387" loading="lazy"{' class="mid"' if mid else ""}><h3>{t}</h3><p>{p}</p></article>' for s, t, p, *mid in a['features']) + '</div></section>'
     if a.get('video'):
         b += f'<section id="film" class="x film"><h2>شاهد الإعلان</h2><video controls preload="none" playsinline poster="{a["video"][1]}" src="{a["video"][0]}" aria-label="إعلان {a["name"]}"></video></section>'
-    b += steps('كيف تثبّته', a.get('after_install', ''))
+    b += steps(a.get('how', 'كيف تثبّته'), a.get('after_install', ''))
     if a.get('questions'):
         b += '<section id="ask" class="x ask"><h2>أسئلة قبل التنزيل</h2>' + ''.join(f'<details><summary>{q}{ICON.format("M6 9l6 6 6-6")}</summary><p>{t}</p></details>' for q, t in a['questions']) + '</section>'
-    page(a['page'], a['name'], a['line'], a.get('share', 'store-share.jpg'), a['icon'], b + '</main>' + foot(a.get('credits', ())))
+    page(a['page'], a['name'], a['line'], a.get('share', 'store-share.jpg'), a['icon'], b + '</main>' + foot(a.get('credits', ()), a is first))
