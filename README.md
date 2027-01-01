@@ -1,5 +1,7 @@
-# دِرَاسَتِي
+# متجر AMMAR JAAFREH
 
-موقع تنزيل تطبيق دِرَاسَتِي لأندرويد: https://ammar5152009.github.io/derasati/
+متجر تطبيقات أندرويد: https://ammar5152009.github.io/derasati/
 
-ملف التطبيق: derasati.apk (النسخة 1.6.5).
+- دِرَاسَتِي: derasati.apk (النسخة 1.6.5).
+
+الصفحات تُكتب من `apps.json` و`version.json` بالأمر `python3 build.py`. لإضافة تطبيق: ضع ملفاته في مجلد خاص به داخل `apps/`، وأضفه إلى `apps.json`، ثم شغّل الأمر.
